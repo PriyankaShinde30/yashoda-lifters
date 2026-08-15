@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  color: #0d0d0d;
+  background: #ffffff;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: 'Archivo', sans-serif;
+}
+
+/* elements animated via anime.js start hidden to avoid flash-of-unanimated-content */
+.reveal-init {
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.hazard-stripe {
+  background-image: repeating-linear-gradient(
+    45deg,
+    #f5c500 0px,
+    #f5c500 16px,
+    #0d0d0d 16px,
+    #0d0d0d 32px
+  );
+}
+
+.text-outline-yellow {
+  -webkit-text-stroke: 1.5px #f5c500;
+}
+
+::selection {
+  background: #f5c500;
+  color: #0d0d0d;
+}
+
+/* Custom cursor: native cursor hidden only on fine-pointer desktops, see CustomCursor.tsx */
+.cursor-none,
+.cursor-none * {
+  cursor: none !important;
+}
+
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.cursor-dot {
+  width: 8px;
+  height: 8px;
+  z-index: 9999;
+}
+
+.cursor-dot-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #f5c500;
+  box-shadow: 0 0 0 2px rgba(13, 13, 13, 0.5);
+  transform-origin: center;
+}
+
+.cursor-ring {
+  width: 36px;
+  height: 36px;
+  z-index: 9998;
+}
+
+.cursor-ring-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  transform-origin: center;
+}
+
+.cursor-ring-inner.cursor-ring--active {
+  background: rgba(245, 197, 0, 0.16);
+}
