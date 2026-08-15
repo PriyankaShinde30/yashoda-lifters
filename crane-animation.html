@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2D Vector Crane & Logistics Transport Animation</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- GSAP CDN for smooth 60fps timeline vector animation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <!-- Google Fonts Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0B1120;
+    }
+  </style>
+</head>
+<body class="text-slate-100 min-h-screen flex flex-col justify-between selection:bg-orange-500 selection:text-white">
+
+  <!-- Header Navigation Bar -->
+  <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur-md sticky top-0 z-50 px-6 py-4">
+    <div class="max-w-6xl mx-auto flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-orange-600 to-amber-500 flex items-center justify-center font-black text-slate-950 text-xl shadow-lg shadow-orange-500/30">
+          Y
+        </div>
+        <div>
+          <h1 class="font-extrabold text-lg text-white tracking-tight leading-none">AERO-CRANE LOGISTICS</h1>
+          <span class="text-[10px] font-bold text-orange-400 tracking-wider uppercase">Automated Cargo Dispatch</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-4 text-xs font-semibold text-slate-400">
+        <span class="hidden sm:inline text-emerald-400 flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> Live Physics Engine Active
+        </span>
+        <a href="#demo" class="px-4 py-2 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold transition-all shadow-lg shadow-orange-500/25">
+          Launch Demo
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-10 flex flex-col gap-8">
+    <div class="text-center max-w-3xl mx-auto">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/10 border border-orange-500/30 text-orange-400 text-xs font-bold uppercase tracking-widest mb-3">
+        Minimalist 2D Vector Animation
+      </div>
+      <h2 class="text-3xl sm:text-5xl font-black text-white tracking-tight leading-tight">
+        Precision Tower Crane <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-amber-300">Automated Freight Loader</span>
+      </h2>
+      <p class="text-slate-400 text-base mt-3 leading-relaxed">
+        High-performance SVG vector animation depicting seamless overhead crane cargo pickup, boom rotation, cable hoist lowering, and truck bed loading.
+      </p>
+    </div>
+
+    <!-- Main Interactive Animation Canvas Card -->
+    <div id="demo" class="relative rounded-3xl bg-slate-900 border border-slate-800 shadow-2xl overflow-hidden">
+      
+      <!-- Keyframe Step Progress Indicator Header -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 border-b border-slate-800 bg-slate-950/70 text-xs font-semibold text-slate-400">
+        <div id="step1-indicator" class="px-4 py-3 border-r border-slate-800 flex items-center gap-2 text-orange-400 bg-orange-500/10 transition-all">
+          <span class="w-5 h-5 rounded-full bg-orange-500 text-slate-950 font-black flex items-center justify-center text-[11px]">1</span>
+          <span class="truncate">Arm Extends</span>
+        </div>
+        <div id="step2-indicator" class="px-4 py-3 border-r border-slate-800 flex items-center gap-2 transition-all">
+          <span class="w-5 h-5 rounded-full bg-slate-800 text-slate-400 font-bold flex items-center justify-center text-[11px]">2</span>
+          <span class="truncate">Cable Lowers & Locks</span>
+        </div>
+        <div id="step3-indicator" class="px-4 py-3 border-r border-slate-800 flex items-center gap-2 transition-all">
+          <span class="w-5 h-5 rounded-full bg-slate-800 text-slate-400 font-bold flex items-center justify-center text-[11px]">3</span>
+          <span class="truncate">Rotates to Truck</span>
+        </div>
+        <div id="step4-indicator" class="px-4 py-3 flex items-center gap-2 transition-all">
+          <span class="w-5 h-5 rounded-full bg-slate-800 text-slate-400 font-bold flex items-center justify-center text-[11px]">4</span>
+          <span class="truncate">Loads Truck Bed</span>
+        </div>
+      </div>
+
+      <!-- Vector SVG Stage -->
+      <div class="relative aspect-[16/9] w-full bg-slate-950 select-none overflow-hidden">
+        <svg viewBox="0 0 900 480" class="w-full h-full">
+          <defs>
+            <!-- Grid pattern -->
+            <pattern id="bgGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255, 255, 255, 0.04)" stroke-width="1"/>
+            </pattern>
+            <!-- Crane Orange Gradient -->
+            <linearGradient id="craneGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FF6B00"/>
+              <stop offset="100%" stop-color="#D97706"/>
+            </linearGradient>
+            <!-- Laser Light -->
+            <linearGradient id="laserGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="rgba(6, 182, 212, 0.8)"/>
+              <stop offset="100%" stop-color="rgba(6, 182, 212, 0.0)"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Background -->
+          <rect width="900" height="480" fill="#0F172A"/>
+          <rect width="900" height="480" fill="url(#bgGrid)"/>
+
+          <!-- Depot Warehouse Skyline silhouette -->
+          <path d="M 0 380 L 0 220 L 100 170 L 200 220 L 300 170 L 400 220 L 500 170 L 600 220 L 700 170 L 800 220 L 900 220 L 900 380 Z" fill="#1E293B" opacity="0.3"/>
+
+          <!-- Ground Line & Parking Bays -->
+          <rect x="0" y="380" width="900" height="100" fill="#090D16"/>
+          <line x1="0" y1="380" x2="900" y2="380" stroke="#334155" stroke-width="3"/>
+
+          <!-- Pickup Zone hazard line -->
+          <rect x="150" y="376" width="130" height="8" fill="#FF6B00" opacity="0.8"/>
+          <line x1="150" y1="380" x2="280" y2="380" stroke="#000" stroke-width="4" stroke-dasharray="8 8"/>
+
+          <!-- Truck Bay lines -->
+          <rect x="520" y="376" width="280" height="8" fill="#3B82F6" opacity="0.6"/>
+          <text x="660" y="405" fill="#64748B" font-size="10" font-weight="bold" text-anchor="middle" letter-spacing="1">DESPATCH DOCK B</text>
+
+          <!-- Cargo Pickup Base Stacks -->
+          <g transform="translate(170, 310)">
+            <rect x="-25" y="35" width="45" height="35" rx="3" fill="#1E293B" stroke="#475569" stroke-width="2"/>
+            <rect x="25" y="35" width="45" height="35" rx="3" fill="#1E293B" stroke="#475569" stroke-width="2"/>
+            <rect x="5" y="62" width="70" height="8" rx="2" fill="#78350F"/>
+          </g>
+
+          <!-- CARGO CONTAINER (Pickup position) -->
+          <g id="cargoBoxPickup" transform="translate(180, 315)">
+            <rect x="0" y="0" width="60" height="55" rx="6" fill="#F97316" stroke="#FFF" stroke-width="2" class="drop-shadow-lg"/>
+            <rect x="6" y="8" width="48" height="8" fill="rgba(255,255,255,0.3)" rx="2"/>
+            <rect x="6" y="38" width="48" height="8" fill="rgba(0,0,0,0.2)" rx="2"/>
+            <text x="30" y="29" fill="#FFF" font-size="10" font-weight="900" text-anchor="middle">LOG-808</text>
+            <circle cx="12" cy="4" r="3" fill="#1E293B" stroke="#FFF" stroke-width="1.5"/>
+            <circle cx="48" cy="4" r="3" fill="#1E293B" stroke="#FFF" stroke-width="1.5"/>
+          </g>
+
+          <!-- DELIVERY TRANSPORT TRUCK -->
+          <g id="deliveryTruck" transform="translate(520, 290)">
+            <!-- Chassis -->
+            <rect x="10" y="70" width="260" height="15" rx="3" fill="#1E293B"/>
+            <!-- Wheels -->
+            <g transform="translate(15, 78)">
+              <circle cx="12" cy="12" r="14" fill="#0F172A" stroke="#475569" stroke-width="3"/>
+              <circle cx="12" cy="12" r="5" fill="#94A3B8"/>
+            </g>
+            <g transform="translate(60, 78)">
+              <circle cx="12" cy="12" r="14" fill="#0F172A" stroke="#475569" stroke-width="3"/>
+              <circle cx="12" cy="12" r="5" fill="#94A3B8"/>
+            </g>
+            <g transform="translate(210, 78)">
+              <circle cx="12" cy="12" r="14" fill="#0F172A" stroke="#475569" stroke-width="3"/>
+              <circle cx="12" cy="12" r="5" fill="#94A3B8"/>
+            </g>
+            <g transform="translate(255, 78)">
+              <circle cx="12" cy="12" r="14" fill="#0F172A" stroke="#475569" stroke-width="3"/>
+              <circle cx="12" cy="12" r="5" fill="#94A3B8"/>
+            </g>
+            <!-- Bed -->
+            <rect x="0" y="60" width="180" height="12" rx="2" fill="#334155" stroke="#475569" stroke-width="1.5"/>
+            <!-- Cab -->
+            <path d="M 180 72 L 180 20 C 180 15, 185 10, 195 10 L 230 10 C 245 10, 260 25, 268 45 L 272 72 Z" fill="#0F172A" stroke="#FF6B00" stroke-width="3"/>
+            <path d="M 182 45 L 260 45 L 265 58 L 182 58 Z" fill="#FF6B00"/>
+            <path d="M 205 18 L 230 18 C 238 18, 245 25, 250 36 L 205 36 Z" fill="#38BDF8" opacity="0.8"/>
+            <polygon points="275,55 360,35 360,85 275,69" fill="url(#laserGrad)" opacity="0.5"/>
+            <!-- Cargo on Truck Bed (hidden initially) -->
+            <g id="cargoBoxTruck" transform="translate(60, 2)" opacity="0">
+              <rect x="0" y="0" width="60" height="55" rx="6" fill="#F97316" stroke="#FFF" stroke-width="2"/>
+              <rect x="6" y="8" width="48" height="8" fill="rgba(255,255,255,0.3)" rx="2"/>
+              <text x="30" y="29" fill="#FFF" font-size="10" font-weight="900" text-anchor="middle">LOG-808</text>
+              <line x1="15" y1="-2" x2="15" y2="57" stroke="#F59E0B" stroke-width="2.5"/>
+              <line x1="45" y1="-2" x2="45" y2="57" stroke="#F59E0B" stroke-width="2.5"/>
+            </g>
+          </g>
+
+          <!-- TOWER CRANE -->
+          <g transform="translate(400, 80)">
+            <!-- Base Concrete -->
+            <rect x="-25" y="280" width="90" height="20" rx="3" fill="#1E293B" stroke="#475569" stroke-width="2"/>
+            <!-- Tower Mast -->
+            <rect x="0" y="0" width="40" height="280" fill="#1E293B" stroke="#FF6B00" stroke-width="2"/>
+            <!-- Mast diagonals -->
+            <line x1="0" y1="0" x2="40" y2="40" stroke="#FF6B00" stroke-width="1.5" opacity="0.6"/>
+            <line x1="40" y1="0" x2="0" y2="40" stroke="#FF6B00" stroke-width="1.5" opacity="0.6"/>
+            <line x1="0" y1="80" x2="40" y2="120" stroke="#FF6B00" stroke-width="1.5" opacity="0.6"/>
+            <line x1="40" y1="80" x2="0" y2="120" stroke="#FF6B00" stroke-width="1.5" opacity="0.6"/>
+            <line x1="0" y1="160" x2="40" y2="200" stroke="#FF6B00" stroke-width="1.5" opacity="0.6"/>
+            <line x1="40" y1="160" x2="0" y2="200" stroke="#FF6B00" stroke-width="1.5" opacity="0.6"/>
+
+            <!-- Slewing Cab -->
+            <g transform="translate(-15, -20)">
+              <circle cx="35" cy="15" r="18" fill="#1E293B" stroke="#FF6B00" stroke-width="2"/>
+              <rect x="25" y="0" width="25" height="25" rx="4" fill="#0284C7" stroke="#FFF" stroke-width="1.5"/>
+            </g>
+          </g>
+
+          <!-- JIB BOOM & TROLLEY ASSEMBLY -->
+          <g id="jibBoom" transform="translate(420, 70)">
+            <g transform="translate(-340, -10)">
+              <rect x="0" y="0" width="740" height="14" fill="url(#craneGrad)" rx="2"/>
+              <rect x="10" y="-15" width="80" height="30" rx="4" fill="#1E293B" stroke="#64748B" stroke-width="2"/>
+              <line x1="50" y1="-15" x2="340" y2="-40" stroke="#94A3B8" stroke-width="2"/>
+              <line x1="340" y1="-40" x2="550" y2="0" stroke="#94A3B8" stroke-width="2"/>
+            </g>
+
+            <!-- HOIST TROLLEY (Translates horizontally) -->
+            <g id="trolley" transform="translate(0, 5)">
+              <rect x="-25" y="0" width="50" height="12" rx="3" fill="#1E293B" stroke="#FF6B00" stroke-width="1.5"/>
+              
+              <!-- Laser Line -->
+              <line x1="0" y1="12" x2="0" y2="300" stroke="#06B6D4" stroke-width="1" stroke-dasharray="4 4" opacity="0.6"/>
+
+              <!-- Cables -->
+              <line id="cableLine1" x1="-10" y1="12" x2="-10" y2="60" stroke="#CBD5E1" stroke-width="2"/>
+              <line id="cableLine2" x1="10" y1="12" x2="10" y2="60" stroke="#CBD5E1" stroke-width="2"/>
+
+              <!-- Hook & Spreader Assembly -->
+              <g id="hookAssembly" transform="translate(0, 60)">
+                <rect x="-35" y="0" width="70" height="10" rx="2" fill="#FF6B00" stroke="#1E293B" stroke-width="1.5"/>
+                <circle id="hookLed" cx="0" cy="5" r="3" fill="#F59E0B"/>
+                <path d="M -5 10 L -5 22 C -5 30, 5 30, 5 22 C 5 18, 0 18, 0 18" fill="none" stroke="#E2E8F0" stroke-width="4" stroke-linecap="round"/>
+
+                <!-- CARGO ATTACHED TO HOOK (hidden initially) -->
+                <g id="cargoBoxHook" transform="translate(-30, 22)" opacity="0">
+                  <rect x="0" y="0" width="60" height="55" rx="6" fill="#F97316" stroke="#FFF" stroke-width="2" class="drop-shadow-2xl"/>
+                  <rect x="6" y="8" width="48" height="8" fill="rgba(255,255,255,0.3)" rx="2"/>
+                  <text x="30" y="29" fill="#FFF" font-size="10" font-weight="900" text-anchor="middle">LOG-808</text>
+                  <line x1="12" y1="-12" x2="12" y2="0" stroke="#10B981" stroke-width="2"/>
+                  <line x1="48" y1="-12" x2="48" y2="0" stroke="#10B981" stroke-width="2"/>
+                </g>
+              </g>
+            </g>
+          </g>
+        </svg>
+
+        <!-- Status HUD -->
+        <div class="absolute bottom-4 left-6 bg-slate-950/80 backdrop-blur-md px-4 py-2 rounded-xl border border-slate-800 text-xs font-mono text-slate-300">
+          STATUS: <span id="statusText" class="text-orange-400 font-bold">EXTENDING JIB ARM OVER CARGO...</span>
+        </div>
+      </div>
+
+      <!-- Controls Dashboard -->
+      <div class="p-6 bg-slate-950 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <button id="playPauseBtn" class="px-5 py-3 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-xs uppercase tracking-wider flex items-center gap-2 transition-all shadow-lg shadow-orange-500/25">
+            Pause Cycle
+          </button>
+          <button id="restartBtn" class="px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold text-xs transition-all border border-slate-700">
+            Restart Keyframes
+          </button>
+        </div>
+        <div class="text-xs text-slate-400 font-mono">
+          EASING: <span class="text-cyan-400 font-bold">easeInOutPower2</span> | SPEED: <span class="text-amber-400 font-bold">1.0x</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="border-t border-slate-800 py-6 text-center text-xs text-slate-500">
+    © 2026 Aero-Crane Logistics 2D Physics Vector Interface. Modern Tech Transport UX.
+  </footer>
+
+  <!-- GSAP Animation Timeline Script -->
+  <script>
+    const trolley = document.getElementById('trolley');
+    const cable1 = document.getElementById('cableLine1');
+    const cable2 = document.getElementById('cableLine2');
+    const hook = document.getElementById('hookAssembly');
+    const hookLed = document.getElementById('hookLed');
+    const cargoPickup = document.getElementById('cargoBoxPickup');
+    const cargoHook = document.getElementById('cargoBoxHook');
+    const cargoTruck = document.getElementById('cargoBoxTruck');
+    const deliveryTruck = document.getElementById('deliveryTruck');
+    const statusText = document.getElementById('statusText');
+    const playPauseBtn = document.getElementById('playPauseBtn');
+    const restartBtn = document.getElementById('restartBtn');
+
+    const ind1 = document.getElementById('step1-indicator');
+    const ind2 = document.getElementById('step2-indicator');
+    const ind3 = document.getElementById('step3-indicator');
+    const ind4 = document.getElementById('step4-indicator');
+
+    function setStepIndicator(step) {
+      [ind1, ind2, ind3, ind4].forEach((el, idx) => {
+        if (idx === step) {
+          el.className = "px-4 py-3 border-r border-slate-800 flex items-center gap-2 text-orange-400 bg-orange-500/10 transition-all";
+        } else {
+          el.className = "px-4 py-3 border-r border-slate-800 flex items-center gap-2 text-slate-400 transition-all";
+        }
+      });
+    }
+
+    // GSAP Master Timeline
+    const tl = gsap.timeline({ repeat: -1, repeatDelay: 1 });
+
+    function updateCable(yDrop) {
+      cable1.setAttribute('y2', 12 + yDrop);
+      cable2.setAttribute('y2', 12 + yDrop);
+      gsap.set(hook, { y: yDrop });
+    }
+
+    // Keyframe 1: Crane arm / Trolley extends over cargo package (X: -210 relative to tower mast)
+    tl.call(() => {
+      setStepIndicator(0);
+      statusText.innerText = "1. CRANE ARM EXTENDS TROLLEY OVER PACKAGE...";
+    })
+    .to(trolley, { x: -210, duration: 2.2, ease: "power2.inOut" })
+
+    // Keyframe 2: Cable lowers, attaches to package, and retracts upward
+    .call(() => {
+      setStepIndicator(1);
+      statusText.innerText = "2. CABLE LOWERS, ATTACHES MAGNETIC LOCK & RECTRACTS...";
+    })
+    .to({}, {
+      duration: 1.8,
+      ease: "power2.inOut",
+      onUpdate: function() {
+        const p = this.progress();
+        updateCable(60 + p * 125);
+      }
+    })
+    .call(() => {
+      hookLed.setAttribute('fill', '#10B981');
+      cargoPickup.style.opacity = '0';
+      cargoHook.style.opacity = '1';
+    })
+    .to({}, {
+      duration: 1.8,
+      ease: "power2.out",
+      onUpdate: function() {
+        const p = this.progress();
+        updateCable(185 - p * 125);
+      }
+    })
+
+    // Keyframe 3: Crane arm / trolley rotates/traverses to align with parked transport truck (X: 220)
+    .call(() => {
+      setStepIndicator(2);
+      statusText.innerText = "3. CRANE ARM ROTATES & TRAVERSES TO PARKED TRUCK...";
+    })
+    .to(trolley, { x: 220, duration: 2.5, ease: "power2.inOut" })
+
+    // Keyframe 4: Cable lowers package neatly onto the truck bed
+    .call(() => {
+      setStepIndicator(3);
+      statusText.innerText = "4. CABLE LOWERS PACKAGE NEATLY ONTO TRUCK BED...";
+    })
+    .to({}, {
+      duration: 1.8,
+      ease: "power2.inOut",
+      onUpdate: function() {
+        const p = this.progress();
+        updateCable(60 + p * 115);
+      }
+    })
+    .call(() => {
+      hookLed.setAttribute('fill', '#F59E0B');
+      cargoHook.style.opacity = '0';
+      cargoTruck.style.opacity = '1';
+    })
+    .to({}, {
+      duration: 1.5,
+      ease: "power2.out",
+      onUpdate: function() {
+        const p = this.progress();
+        updateCable(175 - p * 115);
+      }
+    })
+
+    // Keyframe 5: Truck drives off & reset
+    .to(deliveryTruck, { x: 900, opacity: 0, duration: 2.0, ease: "power2.in" })
+    .call(() => {
+      // Reset state for loop
+      cargoPickup.style.opacity = '1';
+      cargoTruck.style.opacity = '0';
+      gsap.set(deliveryTruck, { x: 520, opacity: 1 });
+      gsap.set(trolley, { x: 0 });
+      updateCable(60);
+    });
+
+    let playing = true;
+    playPauseBtn.addEventListener('click', () => {
+      if (playing) {
+        tl.pause();
+        playPauseBtn.innerText = "Resume Cycle";
+        playPauseBtn.className = "px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold text-xs uppercase tracking-wider flex items-center gap-2 transition-all shadow-lg shadow-emerald-500/25";
+      } else {
+        tl.resume();
+        playPauseBtn.innerText = "Pause Cycle";
+        playPauseBtn.className = "px-5 py-3 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-xs uppercase tracking-wider flex items-center gap-2 transition-all shadow-lg shadow-orange-500/25";
+      }
+      playing = !playing;
+    });
+
+    restartBtn.addEventListener('click', () => {
+      tl.restart();
+    });
+  </script>
+</body>
+</html>
